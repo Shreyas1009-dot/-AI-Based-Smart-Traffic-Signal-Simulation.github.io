@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Intersection Lab – AI in Traffic Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  🚦 Smart Intersection Lab
+  <span class="subtitle">AI in Traffic Control</span>
+</header>
+
+<div id="app">
+
+  <!-- LEFT PANEL -->
+  <aside id="controls">
+    <h3>Simulation Controls</h3>
+
+    <label>Traffic Mode</label>
+    <select id="modeSelect">
+      <option value="manual">Manual</option>
+      <option value="fixed">Fixed Signals</option>
+      <option value="ai">AI Optimized</option>
+    </select>
+
+    <label>Traffic Volume</label>
+    <input type="range" id="trafficVolume" min="1" max="5" value="3">
+
+    <button onclick="resetSimulation()">Reset Simulation</button>
+
+    <div class="statusBox">
+      <strong>Current Signal</strong>
+      <div id="signalStatus">North–South</div>
+    </div>
+  </aside>
+
+  <!-- SIMULATION -->
+  <main id="simulation">
+    <canvas id="simCanvas"></canvas>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside id="learning">
+    <h3>AI Explanation</h3>
+    <p id="aiText">
+      Manual mode: User controls traffic signals.
+      <div style="margin-top:12px; font-weight:bold;">
+  🚗 Waiting Cars
+</div>
+<p id="carCounter">
+  NS: 0 | EW: 0
+</p>
+
+      <p id="aiSafetyHint" style="margin-top:10px; font-weight:bold; color:#2e7d32;">
+</p>
+
+<p id="aiSafetyMessage" style="margin-top:6px; color:#1b5e20;">
+  <!-- safety messages appear here -->
+</p>
+
+    </p>
+
+    <h4>Think About It</h4>
+    <ul>
+      <li>Did AI reduce waiting time?</li>
+      <li>What if data is wrong?</li>
+      <li>Who is responsible for mistakes?</li>
+    </ul>
+  </aside>
+
+</div>
+
+<script src="trafficSimulator.js"></script>
+<script src="aiController.js"></script>
+
+</body>
+</html>
